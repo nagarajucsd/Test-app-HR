@@ -1,0 +1,94 @@
+╔══════════════════════════════════════════════════════════════════════════╗
+║                    WEEKEND ATTENDANCE - QUICK REFERENCE                  ║
+╚══════════════════════════════════════════════════════════════════════════╝
+
+✅ WHAT'S FIXED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Attendance records are ONLY created Monday-Friday
+2. Saturday and Sunday are automatically SKIPPED
+3. Timer ONLY starts when user clicks "Clock In" button
+4. Timer does NOT start automatically
+5. Pages auto-refresh every 3 seconds for real-time updates
+
+📅 DAILY SCHEDULE
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Monday    → ✅ Create attendance at 9:00 AM
+Tuesday   → ✅ Create attendance at 9:00 AM
+Wednesday → ✅ Create attendance at 9:00 AM
+Thursday  → ✅ Create attendance at 9:00 AM
+Friday    → ✅ Create attendance at 9:00 AM
+Saturday  → ❌ SKIP (Weekend)
+Sunday    → ❌ SKIP (Weekend)
+
+🕐 TIMER BEHAVIOR
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Before Clock In:  00:00:00 (static, not running)
+After Clock In:   HH:MM:SS (live, updates every second)
+After Clock Out:  HH:MM:SS (paused, shows final time)
+
+Timer ONLY starts when:
+  ✓ User clicks "Clock In" button
+  ✓ User confirms the action
+  ✓ System records the timestamp
+
+Timer does NOT start:
+  ✗ Automatically on page load
+  ✗ When attendance record is created
+  ✗ Without user action
+
+🔧 FILES MODIFIED
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. server/jobs/dailyAttendanceJob.js
+   - Added weekend detection in createDailyAttendanceRecords()
+   - Added weekend detection in createAttendanceForDate()
+   - Updated backfillAttendanceRecords() to skip weekends
+   - Added weekend skip logging
+
+2. components/dashboard/LiveWorkTimer.tsx
+   - Clarified INITIAL_OFFSET_MS comment
+   - Timer already correctly starts only on Clock In
+
+🧪 TESTING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Run: node test-weekend-attendance.js
+
+This will verify:
+  ✓ Day of week detection
+  ✓ Current date weekend check
+  ✓ Timer behavior
+  ✓ Next 14 days schedule
+
+📊 HOW TO VERIFY IT'S WORKING
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+1. Check server logs at 9:00 AM on weekends
+   → Should see: "⏭️  Skipping attendance creation - Today is Saturday/Sunday"
+
+2. Try to manually create attendance for a weekend date
+   → Should return: { skipped: true, reason: 'Weekend' }
+
+3. Check employee dashboard on Monday
+   → Timer should show 00:00:00 until Clock In is clicked
+
+4. Click Clock In button
+   → Timer should start from 00:00:00 and count up
+
+5. Check attendance history page
+   → Should only show weekday records (no Sat/Sun entries)
+
+🎯 KEY POINTS
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+✅ Fully automated - no manual intervention needed
+✅ Consistent across all features (daily job, manual, backfill)
+✅ Timer is user-controlled, not automatic
+✅ Real-time updates keep data fresh
+✅ Weekend detection works for all date operations
+
+📚 DOCUMENTATION
+━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━
+Full Guide: WEEKEND_ATTENDANCE_SYSTEM.md
+Test Script: test-weekend-attendance.js
+This File: WEEKEND_QUICK_REFERENCE.txt
+
+═══════════════════════════════════════════════════════════════════════════
+                        🎉 SYSTEM READY TO USE! 🎉
+═══════════════════════════════════════════════════════════════════════════
